@@ -1,15 +1,14 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import {
   Palette,
   HeadphonesIcon,
   Globe,
   Star,
   Mail,
-  Phone,
   MapPin,
   Menu,
   ExternalLink,
@@ -18,43 +17,126 @@ import {
   Award,
   Clock,
 } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
+import Image from "next/image"
+import { ContactForm } from "@/components/contact-form"
 
 export default function FreelancerWebsite() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-gray-100">
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Add this style tag in the head or create custom CSS */}
+      <style jsx global>{`
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Offset for sticky header */
+  section {
+    scroll-margin-top: 80px;
+  }
+
+        @keyframes float {
+          0%,
+          100% {
+            transform: translateY(0px) rotate(-12deg);
+          }
+          50% {
+            transform: translateY(-10px) rotate(-12deg);
+          }
+        }
+
+        @keyframes float-delayed {
+          0%,
+          100% {
+            transform: translateY(0px) rotate(12deg);
+          }
+          50% {
+            transform: translateY(-15px) rotate(12deg);
+          }
+        }
+
+        @keyframes spin-slow {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        .animate-float {
+          animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+          animation: float-delayed 3s ease-in-out infinite 1s;
+        }
+
+        .animate-spin-slow {
+          animation: spin-slow 8s linear infinite;
+        }
+
+        .perspective-1000 {
+          perspective: 1000px;
+        }
+
+        .rotate-3d {
+          transform: rotateX(5deg) rotateY(-5deg);
+        }
+      `}</style>
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50">
+      <header className="bg-card border-b border-border sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">E</span>
-              </div>
+            <div className="flex items-center space-x-3">
+              <Image 
+                src="/logo.png" 
+                alt="Mbugua Creatives Logo" 
+                width={45} 
+                height={45}
+                className="w-10 h-10 object-contain"
+              />
               <div>
-                <h1 className="font-bold text-xl text-gray-900">Eric Mbugua</h1>
-                <p className="text-sm text-gray-600">Creative Freelancer</p>
+                <h1 className="font-bold text-xl text-foreground">Mbugua Creatives</h1>
+                <p className="text-sm text-muted-foreground">Professional Services</p>
               </div>
             </div>
 
             <nav className="hidden md:flex items-center space-x-8">
-              <Link href="#services" className="text-gray-700 hover:text-purple-600 transition-colors">
+              <Link
+                  href="/Projects"
+                  className="text-gray-700 hover:text-purple-600 transition-colors"
+                >
+                  Projects
+              </Link>
+              <button
+                onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
+                className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer"
+              >
                 Services
-              </Link>
-              <Link href="#portfolio" className="text-gray-700 hover:text-purple-600 transition-colors">
-                Portfolio
-              </Link>
-              <Link href="#about" className="text-gray-700 hover:text-purple-600 transition-colors">
+              </button>
+              <button
+                onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+                className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer"
+              >
                 About
-              </Link>
-              <Link href="#testimonials" className="text-gray-700 hover:text-purple-600 transition-colors">
+              </button>
+              <button
+                onClick={() => document.getElementById("testimonials")?.scrollIntoView({ behavior: "smooth" })}
+                className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer"
+              >
                 Testimonials
-              </Link>
-              <Link href="#contact" className="text-gray-700 hover:text-purple-600 transition-colors">
+              </button>
+              <button
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                className="text-gray-700 hover:text-purple-600 transition-colors cursor-pointer"
+              >
                 Contact
-              </Link>
-              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+              </button>
+              <Button
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              >
                 Hire Me
               </Button>
             </nav>
@@ -88,15 +170,12 @@ export default function FreelancerWebsite() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button
+                  onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                   size="lg"
                   className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
                   <Mail className="mr-2 h-5 w-5" />
                   Let's Talk
-                </Button>
-                <Button size="lg" variant="outline" className="border-purple-200 text-purple-700 hover:bg-purple-50">
-                  <ExternalLink className="mr-2 h-5 w-5" />
-                  View Portfolio
                 </Button>
               </div>
 
@@ -117,16 +196,91 @@ export default function FreelancerWebsite() {
             </div>
 
             <div className="relative">
-              <div className="relative z-10">
-                <Image
-                  src="/placeholder.svg?height=600&width=500"
-                  alt="Eric Mbugua Waweru - Professional Freelancer"
-                  width={500}
-                  height={600}
-                  className="rounded-2xl shadow-2xl"
-                />
+              {/* Main 3D Scene Container */}
+              <div className="relative z-10 h-[600px] flex items-center justify-center">
+                {/* Floating Background Elements */}
+                <div className="absolute inset-0">
+                  {/* Gradient Orbs */}
+                  <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full opacity-20 animate-pulse"></div>
+                  <div className="absolute bottom-20 right-10 w-24 h-24 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full opacity-30 animate-bounce"></div>
+                  <div className="absolute top-40 right-20 w-16 h-16 bg-gradient-to-r from-green-400 to-emerald-400 rounded-full opacity-25"></div>
+                </div>
+
+                {/* Main Monitor/Screen */}
+                <div className="relative transform rotate-3d perspective-1000 hover:scale-105 transition-transform duration-500">
+                  {/* Monitor Base */}
+                  <div className="w-80 h-60 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-2xl border-4 border-gray-700 relative overflow-hidden">
+                    {/* Screen Glow */}
+                    <div className="absolute inset-2 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl"></div>
+
+                    {/* Screen Content - Design Tools Interface */}
+                    <div className="absolute inset-4 bg-white rounded-lg shadow-inner overflow-hidden">
+                      {/* Top Bar */}
+                      <div className="h-8 bg-gradient-to-r from-purple-500 to-pink-500 flex items-center px-3">
+                        <div className="flex space-x-1">
+                          <div className="w-2 h-2 bg-red-400 rounded-full"></div>
+                          <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                          <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                        </div>
+                        <div className="ml-4 text-white text-xs font-medium">Design Studio Pro</div>
+                      </div>
+
+                      {/* Design Interface */}
+                      <div className="p-3 space-y-2">
+                        {/* Figma-style Toolbar */}
+                        <div className="flex space-x-2">
+                          <div className="w-6 h-6 bg-purple-100 rounded border border-purple-200 flex items-center justify-center">
+                            <Palette className="w-3 h-3 text-purple-600" />
+                          </div>
+                          <div className="w-6 h-6 bg-blue-100 rounded border border-blue-200 flex items-center justify-center">
+                            <Globe className="w-3 h-3 text-blue-600" />
+                          </div>
+                          <div className="w-6 h-6 bg-green-100 rounded border border-green-200"></div>
+                        </div>
+
+                        {/* Design Canvas */}
+                        <div className="bg-gray-50 rounded p-2 h-32">
+                          <div className="grid grid-cols-3 gap-1 h-full">
+                            <div className="bg-gradient-to-br from-purple-200 to-pink-200 rounded"></div>
+                            <div className="bg-gradient-to-br from-blue-200 to-cyan-200 rounded"></div>
+                            <div className="bg-gradient-to-br from-green-200 to-emerald-200 rounded"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Monitor Stand */}
+                    <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-16 h-8 bg-gradient-to-b from-gray-700 to-gray-800 rounded-b-lg"></div>
+                  </div>
+                </div>
+
+                {/* Floating Service Icons */}
+                <div className="absolute top-10 left-20 transform -rotate-12 animate-float">
+                  <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl shadow-lg flex items-center justify-center">
+                    <Palette className="w-8 h-8 text-white" />
+                  </div>
+                </div>
+
+                <div className="absolute bottom-20 left-10 transform rotate-12 animate-float-delayed">
+                  <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl shadow-lg flex items-center justify-center">
+                    <HeadphonesIcon className="w-8 h-8 text-white" />
+                  </div>
+                </div>
+
+                <div className="absolute top-32 right-10 transform rotate-6 animate-float">
+                  <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl shadow-lg flex items-center justify-center">
+                    <Globe className="w-8 h-8 text-white" />
+                  </div>
+                </div>
+
+                {/* Abstract Geometric Shapes */}
+                <div className="absolute top-16 right-32 w-8 h-8 border-2 border-purple-400 rotate-45 animate-spin-slow"></div>
+                <div className="absolute bottom-32 right-16 w-6 h-6 bg-pink-400 transform rotate-45"></div>
+                <div className="absolute bottom-16 left-32 w-4 h-4 bg-blue-400 rounded-full animate-pulse"></div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-2xl transform rotate-6 opacity-20"></div>
+
+              {/* Background Gradient */}
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-400/10 to-pink-400/10 rounded-2xl transform rotate-6 opacity-20"></div>
             </div>
           </div>
         </div>
@@ -139,12 +293,12 @@ export default function FreelancerWebsite() {
             <Badge className="bg-purple-100 text-purple-700 mb-4">Services</Badge>
             <h2 className="text-3xl lg:text-5xl font-bold text-gray-900 mb-6">What I Can Do For You</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              From stunning visual designs to seamless virtual assistance and powerful WordPress websites, I provide
-              comprehensive digital solutions tailored to your needs.
+              From stunning visual designs and engaging video content to seamless virtual assistance and powerful
+              WordPress websites, I provide comprehensive digital solutions tailored to your needs.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg">
               <CardHeader className="text-center pb-4">
                 <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -249,71 +403,48 @@ export default function FreelancerWebsite() {
                 </Button>
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </section>
 
-      {/* Portfolio Section */}
-      <section id="portfolio" className="py-20 bg-gradient-to-br from-slate-50 to-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <Badge className="bg-purple-100 text-purple-700 mb-4">Portfolio</Badge>
-            <h2 className="text-3xl lg:text-5xl font-bold text-gray-900 mb-6">Recent Work</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Take a look at some of my recent projects across graphic design, virtual assistance, and WordPress
-              development.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Brand Identity Design",
-                category: "Graphic Design",
-                image: "/placeholder.svg?height=300&width=400",
-              },
-              { title: "E-commerce Website", category: "WordPress", image: "/placeholder.svg?height=300&width=400" },
-              {
-                title: "Marketing Campaign",
-                category: "Virtual Assistant",
-                image: "/placeholder.svg?height=300&width=400",
-              },
-              { title: "Logo Collection", category: "Graphic Design", image: "/placeholder.svg?height=300&width=400" },
-              { title: "Business Website", category: "WordPress", image: "/placeholder.svg?height=300&width=400" },
-              {
-                title: "Social Media Management",
-                category: "Virtual Assistant",
-                image: "/placeholder.svg?height=300&width=400",
-              },
-            ].map((project, index) => (
-              <Card
-                key={index}
-                className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-lg"
-              >
-                <div className="relative overflow-hidden">
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    width={400}
-                    height={300}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <Badge className="bg-white/20 text-white mb-2">{project.category}</Badge>
-                      <h3 className="text-white font-bold text-lg">{project.title}</h3>
-                    </div>
-                  </div>
+            <Card className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg">
+              <CardHeader className="text-center pb-4">
+                <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <svg className="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                    />
+                  </svg>
                 </div>
-              </Card>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button size="lg" variant="outline" className="border-purple-200 text-purple-700 hover:bg-purple-50">
-              <ExternalLink className="mr-2 h-5 w-5" />
-              View Full Portfolio
-            </Button>
+                <CardTitle className="text-2xl font-bold text-gray-900">Video Editing</CardTitle>
+                <CardDescription className="text-gray-600">
+                  Professional video editing that brings your stories to life
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <ul className="space-y-2">
+                  <li className="flex items-center text-gray-700">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                    Promotional Videos
+                  </li>
+                  <li className="flex items-center text-gray-700">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                    Social Media Content
+                  </li>
+                  <li className="flex items-center text-gray-700">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                    Event Highlights
+                  </li>
+                  <li className="flex items-center text-gray-700">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                    Motion Graphics
+                  </li>
+                </ul>
+                <Button className="w-full mt-6 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700">
+                  Get Started
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -355,13 +486,89 @@ export default function FreelancerWebsite() {
             </div>
 
             <div className="relative">
-              <Image
-                src="/placeholder.svg?height=500&width=400"
-                alt="Eric Mbugua Waweru at work"
-                width={400}
-                height={500}
-                className="rounded-2xl shadow-2xl"
-              />
+              {/* Icon-style illustration container */}
+              <div className="relative bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-12 h-[500px] flex items-center justify-center">
+                {/* Background decorative elements */}
+                <div className="absolute inset-0 overflow-hidden rounded-2xl">
+                  <div className="absolute top-10 left-10 w-20 h-20 bg-purple-200 rounded-full opacity-30"></div>
+                  <div className="absolute bottom-10 right-10 w-16 h-16 bg-pink-200 rounded-full opacity-40"></div>
+                  <div className="absolute top-1/2 left-5 w-12 h-12 bg-blue-200 rounded-full opacity-25"></div>
+                </div>
+
+                {/* Main icon grid */}
+                <div className="relative z-10 grid grid-cols-2 gap-8">
+                  {/* Design Icon - Pen Tool */}
+                  <div className="flex flex-col items-center space-y-4 group">
+                    <div className="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
+                        />
+                      </svg>
+                    </div>
+                    <div className="text-center">
+                      <h4 className="font-bold text-gray-900">Design</h4>
+                      <p className="text-sm text-gray-600">Creative Solutions</p>
+                    </div>
+                  </div>
+
+                  {/* Code Icon - Computer */}
+                  <div className="flex flex-col items-center space-y-4 group">
+                    <div className="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"
+                        />
+                      </svg>
+                    </div>
+                    <div className="text-center">
+                      <h4 className="font-bold text-gray-900">Development</h4>
+                      <p className="text-sm text-gray-600">Web Solutions</p>
+                    </div>
+                  </div>
+
+                  {/* Support Icon - Headset */}
+                  <div className="flex flex-col items-center space-y-4 group">
+                    <div className="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <HeadphonesIcon className="w-12 h-12 text-white" />
+                    </div>
+                    <div className="text-center">
+                      <h4 className="font-bold text-gray-900">Support</h4>
+                      <p className="text-sm text-gray-600">Virtual Assistance</p>
+                    </div>
+                  </div>
+
+                  {/* Video Icon - Video Camera */}
+                  <div className="flex flex-col items-center space-y-4 group">
+                    <div className="w-24 h-24 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
+                        />
+                      </svg>
+                    </div>
+                    <div className="text-center">
+                      <h4 className="font-bold text-gray-900">Video</h4>
+                      <p className="text-sm text-gray-600">Content Creation</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating elements for visual interest */}
+                <div className="absolute top-20 right-20 w-8 h-8 border-2 border-purple-300 rounded rotate-45 animate-pulse"></div>
+                <div className="absolute bottom-20 left-20 w-6 h-6 bg-pink-300 rounded-full animate-bounce"></div>
+              </div>
+
+              {/* Floating achievement card */}
               <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg">
                 <div className="flex items-center space-x-3">
                   <Clock className="h-6 w-6 text-purple-600" />
@@ -461,16 +668,7 @@ export default function FreelancerWebsite() {
                     </div>
                     <div>
                       <div className="font-semibold text-gray-900">Email</div>
-                      <div className="text-gray-600">eric.mbugua@example.com</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Phone className="h-6 w-6 text-blue-600" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-gray-900">Phone</div>
-                      <div className="text-gray-600">+254 700 123 456</div>
+                      <div className="text-gray-600">erictechske@gmail.com</div>
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
@@ -493,75 +691,40 @@ export default function FreelancerWebsite() {
               </div>
             </div>
 
-            <Card className="border-0 shadow-lg">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bold text-gray-900">Send a Message</CardTitle>
-                <CardDescription>Fill out the form below and I'll get back to you soon.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-medium text-gray-700 mb-2 block">First Name</label>
-                    <Input placeholder="John" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-gray-700 mb-2 block">Last Name</label>
-                    <Input placeholder="Doe" />
-                  </div>
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-gray-700 mb-2 block">Email</label>
-                  <Input type="email" placeholder="john@example.com" />
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-gray-700 mb-2 block">Service Needed</label>
-                  <select className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent">
-                    <option>Select a service</option>
-                    <option>Graphic Design</option>
-                    <option>Virtual Assistant</option>
-                    <option>WordPress Development</option>
-                    <option>Multiple Services</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-gray-700 mb-2 block">Message</label>
-                  <Textarea placeholder="Tell me about your project..." rows={4} />
-                </div>
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-                  <Mail className="mr-2 h-5 w-5" />
-                  Send Message
-                </Button>
-              </CardContent>
-            </Card>
+            <ContactForm />
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
+      <footer className="bg-card border-t border-border py-12">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
-              <div className="flex items-center space-x-2">
-                <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">E</span>
-                </div>
+              <div className="flex items-center space-x-3">
+                <Image 
+                  src="/logo.png" 
+                  alt="Mbugua Creatives Logo" 
+                  width={45} 
+                  height={45}
+                  className="w-10 h-10 object-contain"
+                />
                 <div>
-                  <h3 className="font-bold text-xl">Eric Mbugua</h3>
-                  <p className="text-gray-400 text-sm">Creative Freelancer</p>
+                  <h3 className="font-bold text-xl text-foreground">Mbugua Creatives</h3>
+                  <p className="text-muted-foreground text-sm">Professional Services</p>
                 </div>
               </div>
-              <p className="text-gray-400">
+              <p className="text-muted-foreground">
                 Transforming ideas into digital reality through creative design, efficient assistance, and powerful web
                 solutions.
               </p>
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4">Services</h4>
-              <ul className="space-y-2 text-gray-400">
+              <h4 className="font-bold text-lg mb-4 text-foreground">Services</h4>
+              <ul className="space-y-2 text-muted-foreground">
                 <li>
-                  <Link href="#" className="hover:text-white transition-colors">
+                  <Link href="#" className="hover:text-primary transition-colors">
                     Graphic Design
                   </Link>
                 </li>
@@ -577,6 +740,11 @@ export default function FreelancerWebsite() {
                 </li>
                 <li>
                   <Link href="#" className="hover:text-white transition-colors">
+                    Video Editing
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#" className="hover:text-white transition-colors">
                     Brand Identity
                   </Link>
                 </li>
@@ -584,16 +752,11 @@ export default function FreelancerWebsite() {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-gray-400">
+              <h4 className="font-bold text-lg mb-4 text-foreground">Quick Links</h4>
+              <ul className="space-y-2 text-muted-foreground">
                 <li>
-                  <Link href="#about" className="hover:text-white transition-colors">
+                  <Link href="#about" className="hover:text-primary transition-colors">
                     About
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#portfolio" className="hover:text-white transition-colors">
-                    Portfolio
                   </Link>
                 </li>
                 <li>
@@ -610,17 +773,17 @@ export default function FreelancerWebsite() {
             </div>
 
             <div>
-              <h4 className="font-bold text-lg mb-4">Let's Connect</h4>
-              <p className="text-gray-400 mb-4">Ready to start your project?</p>
-              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+              <h4 className="font-bold text-lg mb-4 text-foreground">Let's Connect</h4>
+              <p className="text-muted-foreground mb-4">Ready to start your project?</p>
+              <Button className="bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground">
                 <Mail className="mr-2 h-4 w-4" />
                 Get Started
               </Button>
             </div>
           </div>
 
-          <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-            <p>&copy; {new Date().getFullYear()} Eric Mbugua Waweru. All rights reserved.</p>
+          <div className="border-t border-border mt-12 pt-8 text-center text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} Mbugua Creatives. All rights reserved.</p>
           </div>
         </div>
       </footer>
